@@ -74,7 +74,131 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================
-  // 2. PROLOG ENVELOPE GATE
+  // 2. BIRTHDAY MUSIC BOX BACKSOUND (WEB AUDIO API)
+  // =========================================================
+  const musicToggleBtn = document.getElementById('music-toggle-btn');
+  let musicCtx = null;
+  let isMusicPlaying = false;
+  let musicLoopTimer = null;
+  let noteTimeouts = [];
+
+  // Frekuensi nada (Hz) untuk melodi "Happy Birthday to You"
+  const NOTE_FREQ = {
+    G4: 392.0,
+    A4: 440.0,
+    B4: 493.88,
+    C5: 523.25,
+    D5: 587.33,
+    E5: 659.25,
+    F5: 698.46,
+    G5: 783.99,
+  };
+
+  // [nada, durasi_ketuk]
+  const HAPPY_BIRTHDAY_MELODY = [
+    ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['C5', 1], ['B4', 2],
+    ['G4', 0.75], ['G4', 0.25], ['A4', 1], ['G4', 1], ['D5', 1], ['C5', 2],
+    ['G4', 0.75], ['G4', 0.25], ['G5', 1], ['E5', 1], ['C5', 1], ['B4', 1], ['A4', 2],
+    ['F5', 0.75], ['F5', 0.25], ['E5', 1], ['C5', 1], ['D5', 1], ['C5', 2.5],
+  ];
+
+  function playMusicBoxNote(freq, durationSec) {
+    if (!musicCtx || !isMusicPlaying) return;
+    const now = musicCtx.currentTime;
+
+    const osc = musicCtx.createOscillator();
+    const overtone = musicCtx.createOscillator();
+    const gain = musicCtx.createGain();
+    const overtoneGain = musicCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    overtone.type = 'triangle';
+    overtone.frequency.setValueAtTime(freq * 2, now);
+
+    // Amplop lembut ala kotak musik
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.45, durationSec * 0.95));
+
+    overtoneGain.gain.setValueAtTime(0.001, now);
+    overtoneGain.gain.linearRampToValueAtTime(0.03, now + 0.015);
+    overtoneGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+    osc.connect(gain);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(gain);
+    gain.connect(musicCtx.destination);
+
+    osc.start(now);
+    overtone.start(now);
+    osc.stop(now + Math.max(0.5, durationSec));
+    overtone.stop(now + 0.4);
+  }
+
+  function scheduleMelodyLoop() {
+    if (!isMusicPlaying) return;
+    const beatMs = 430;
+    let offsetMs = 0;
+
+    HAPPY_BIRTHDAY_MELODY.forEach(([note, beats]) => {
+      const t = setTimeout(() => {
+        if (isMusicPlaying && NOTE_FREQ[note]) {
+          playMusicBoxNote(NOTE_FREQ[note], (beats * beatMs) / 1000);
+        }
+      }, offsetMs);
+      noteTimeouts.push(t);
+      offsetMs += beats * beatMs;
+    });
+
+    musicLoopTimer = setTimeout(() => {
+      if (isMusicPlaying) scheduleMelodyLoop();
+    }, offsetMs + 900);
+  }
+
+  function updateMusicButtonUI() {
+    if (!musicToggleBtn) return;
+    musicToggleBtn.textContent = isMusicPlaying ? '🎵 Musik: ON' : '🔇 Musik: OFF';
+  }
+
+  function startBirthdayMusic() {
+    if (isMusicPlaying) return;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!musicCtx) {
+      musicCtx = new AudioContextClass();
+    }
+    if (musicCtx.state === 'suspended') {
+      musicCtx.resume().catch(() => {});
+    }
+    isMusicPlaying = true;
+    updateMusicButtonUI();
+    scheduleMelodyLoop();
+  }
+
+  function stopBirthdayMusic() {
+    isMusicPlaying = false;
+    noteTimeouts.forEach((t) => clearTimeout(t));
+    noteTimeouts = [];
+    if (musicLoopTimer) {
+      clearTimeout(musicLoopTimer);
+      musicLoopTimer = null;
+    }
+    updateMusicButtonUI();
+  }
+
+  if (musicToggleBtn) {
+    musicToggleBtn.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        stopBirthdayMusic();
+      } else {
+        startBirthdayMusic();
+      }
+    });
+  }
+
+  // =========================================================
+  // 3. PROLOG ENVELOPE GATE
   // =========================================================
   const prologGate = document.getElementById('prolog-gate');
   const openEnvelopeBtn = document.getElementById('open-envelope-btn');
@@ -90,6 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       prologGate.style.display = 'none';
     }, 650);
     launchConfetti(130);
+    startBirthdayMusic();
   });
 
   // =========================================================
@@ -258,6 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let audioCtx = null;
   let micAnimId = null;
   let lastBlowTime = 0;
+  let resumeMusicAfterMic = false;
 
   function stopMicDetection() {
     if (micAnimId) {
@@ -276,6 +402,10 @@ document.addEventListener('DOMContentLoaded', () => {
     micMeterBar.style.width = '0%';
     micBlowBtn.textContent = 'Tiup Lewat Mic! 🎤';
     micBlowBtn.disabled = false;
+    if (resumeMusicAfterMic) {
+      resumeMusicAfterMic = false;
+      startBirthdayMusic();
+    }
   }
 
   function updateCandleStatus() {
@@ -338,6 +468,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
+      if (isMusicPlaying) {
+        resumeMusicAfterMic = true;
+        stopBirthdayMusic();
+      }
       micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       audioCtx = new AudioContextClass();
