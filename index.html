@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Pinkan! 🎀🌸</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'berry-blush': '#B65A7A',
+            'peony-kiss': '#E0869D',
+            'sweet-macaron': '#F5B4C6',
+            'rose-petal': '#FADDE6',
+            'cotton-candy': '#DCA6B2',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Nunito"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-rose-petal text-berry-blush font-sans overflow-x-hidden selection:bg-peony-kiss selection:text-white">
+
+  <!-- Confetti & Sakura Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Floating Story Progress Pill -->
+  <nav id="story-nav" class="fixed top-4 left-1/2 -translate-x-1/2 z-40 hidden opacity-0 transition-opacity duration-500 max-w-[95vw]">
+    <div class="flex items-center gap-1 sm:gap-2.5 bg-white/85 backdrop-blur-md border-2 border-sweet-macaron rounded-full px-3 py-1.5 shadow-lg text-xs sm:text-sm font-bold text-berry-blush overflow-x-auto whitespace-nowrap">
+      <a href="#chapter-1" class="px-2 py-1 rounded-full hover:bg-rose-petal transition">🎀 Intro</a>
+      <a href="#chapter-2" class="px-2 py-1 rounded-full hover:bg-rose-petal transition">📸 Galeri</a>
+      <a href="#chapter-3" class="px-2 py-1 rounded-full hover:bg-rose-petal transition">💌 Surat</a>
+      <a href="#chapter-4" class="px-2 py-1 rounded-full hover:bg-rose-petal transition">🃏 Game</a>
+      <a href="#chapter-5" class="px-2 py-1 rounded-full hover:bg-rose-petal transition">🎂 Lilin</a>
+      <a href="#epilog" class="px-2 py-1 rounded-full hover:bg-rose-petal transition">✨ Poster</a>
+      <span class="h-4 w-[1.5px] bg-sweet-macaron mx-0.5 hidden sm:inline-block"></span>
+      <button id="open-credits-btn" type="button" class="px-2.5 py-1 rounded-full bg-rose-petal/90 hover:bg-peony-kiss hover:text-white text-berry-blush border border-peony-kiss/40 transition cursor-pointer text-xs font-extrabold">
+        🩷 by anagwer
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- PROLOG: AMPLOP KEJUTAN INTERAKTIF                         -->
+  <!-- ========================================================= -->
+  <section id="prolog-gate" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-pattern-gingham px-4 text-center transition-all duration-700">
+    <!-- Background Decorative Elements -->
+    <img src="elemen/sakura.png" alt="" class="w-24 sm:w-32 absolute top-6 left-4 opacity-85 animate-float-slow pointer-events-none" />
+    <img src="elemen/butterfly.png" alt="" class="w-16 sm:w-20 absolute top-14 right-8 opacity-90 animate-float pointer-events-none" />
+    <img src="elemen/cat-love.png" alt="Kucing Cinta" class="w-24 sm:w-32 absolute bottom-8 left-6 animate-bounce-soft pointer-events-none" />
+    <img src="elemen/bow.png" alt="" class="w-20 sm:w-24 absolute bottom-10 right-6 animate-float-slow pointer-events-none" />
+
+    <div class="max-w-md w-full bg-white/85 backdrop-blur-md border-2 border-peony-kiss/60 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+      <span class="inline-block bg-peony-kiss text-white text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+        Prolog • Dari Nanda Untuk Pinkan
+      </span>
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold text-berry-blush mb-2">
+        Ada Surat Rahasia Buat Pinkan! 💌
+      </h1>
+      <p class="text-sm sm:text-base text-berry-blush/85 mb-6">
+        Kiriman spesial dari <strong>Nanda</strong> buat adek sekaligus sahabat paling gemes! Ketuk amplopnya buat mulai ceritanya ya.
+      </p>
+
+      <!-- Interactive Envelope Button -->
+      <button id="open-envelope-btn" class="group relative mx-auto block focus:outline-none cursor-pointer" aria-label="Buka Amplop Ulang Tahun">
+        <div class="relative transition-transform duration-300 group-hover:scale-105 group-active:scale-95">
+          <img src="elemen/pink%20envelope.png" alt="Amplop Pink" class="w-56 sm:w-64 mx-auto drop-shadow-xl" />
+          <img src="elemen/wax-stamp.png" alt="Segel Lilin" class="w-14 sm:w-16 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/4 drop-shadow-md group-hover:rotate-12 transition-transform duration-300" />
+        </div>
+        <span class="mt-4 inline-flex items-center gap-2 bg-berry-blush hover:bg-peony-kiss text-white font-bold px-6 py-2.5 rounded-full shadow-lg transition-all duration-300 animate-pulse">
+          Ketuk untuk Buka Amplop ✨
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MAIN STORYLINE CONTENT                                    -->
+  <!-- ========================================================= -->
+  <main id="main-content" class="opacity-0 transition-opacity duration-700">
+
+    <!-- CHAPTER 1: HERO BANNER -->
+    <section id="chapter-1" class="relative min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-16 overflow-hidden bg-pattern-gingham">
+      <!-- Floating Cute Elements -->
+      <img src="elemen/balloon.png" alt="" class="w-20 sm:w-28 absolute top-16 left-4 sm:left-12 animate-float pointer-events-none" />
+      <img src="elemen/pink-discoball.png" alt="" class="w-16 sm:w-24 absolute top-20 right-4 sm:right-14 animate-float-slow pointer-events-none" />
+      <img src="elemen/bow.png" alt="" class="w-16 sm:w-20 absolute top-1/3 left-2 sm:left-16 opacity-85 animate-float pointer-events-none hidden sm:block" />
+      <img src="elemen/macaroon.png" alt="" class="w-16 sm:w-24 absolute bottom-20 left-4 sm:left-16 animate-float-slow pointer-events-none" />
+      <img src="elemen/cat-bring-cake.png" alt="" class="w-24 sm:w-32 absolute bottom-14 right-3 sm:right-14 animate-bounce-soft pointer-events-none" />
+      <img src="elemen/star.png" alt="" class="w-12 sm:w-16 absolute top-1/2 right-6 sm:right-20 animate-spin-slow opacity-80 pointer-events-none" />
+
+      <div class="relative z-10 max-w-3xl w-full text-center flex flex-col items-center">
+        <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur-sm border border-peony-kiss/50 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-berry-blush shadow-sm mb-6">
+          <span>Chapter 1</span>
+          <span>•</span>
+          <span>Hari Spesialnya Pinkan 🎀</span>
+        </div>
+
+        <!-- Patchwork Title Images -->
+        <div class="flex flex-col items-center gap-1 sm:gap-2 mb-6 w-full">
+          <img src="foto/happy.png" alt="HAPPY" class="w-56 sm:w-72 md:w-80 mx-auto mix-blend-multiply drop-shadow-md animate-float-slow" />
+          <img src="foto/birthday.png" alt="BIRTHDAY" class="w-72 sm:w-96 md:w-[440px] mx-auto drop-shadow-lg animate-float" />
+          <div class="hover:scale-105 transition-transform duration-300 mt-1">
+            <img src="foto/pinkan%20letter.png" alt="Pinkan" class="w-64 sm:w-80 md:w-96 mx-auto drop-shadow-xl animate-float-slow" style="animation-delay: 0.8s;" />
+          </div>
+        </div>
+
+        <div class="bg-white/75 backdrop-blur-sm border border-sweet-macaron rounded-2xl px-6 py-4 shadow-sm mb-8 max-w-xl">
+          <p class="font-serif italic text-lg sm:text-2xl text-berry-blush mb-2">
+            "Selamat ulang tahun untuk adek sekaligus sahabat terbaik yang selalu bikin hari-hari makin berwarna!"
+          </p>
+          <p class="text-xs sm:text-sm text-berry-blush/85">
+            Scroll pelan-pelan ya — Nanda udah nyiapin galeri kenangan, surat kecil, game seru, tiup lilin pakai mic, sampai poster spesial di paling akhir!
+          </p>
+        </div>
+
+        <a href="#chapter-2" class="group inline-flex items-center gap-3 bg-peony-kiss hover:bg-berry-blush text-white font-bold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+          <span>Mulai Petualangan Cerita</span>
+          <img src="elemen/star-button.png" alt="" class="w-6 h-6 group-hover:rotate-45 transition-transform" />
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: GALERI KENANGAN POLAROID -->
+    <section id="chapter-2" class="relative py-20 px-4 bg-pattern-dots overflow-hidden border-t-4 border-dashed border-peony-kiss/30">
+      <img src="elemen/camera.png" alt="" class="w-20 sm:w-28 absolute top-8 right-6 sm:right-16 opacity-85 animate-float-slow pointer-events-none" />
+      <img src="elemen/gummy-bear.png" alt="" class="w-16 sm:w-20 absolute bottom-10 left-4 sm:left-12 opacity-90 animate-float pointer-events-none" />
+
+      <div class="max-w-5xl mx-auto relative z-10">
+        <div class="text-center mb-12">
+          <span class="inline-block bg-white/90 border border-peony-kiss/40 text-berry-blush text-xs font-extrabold uppercase tracking-widest px-4 py-1 rounded-full mb-3 shadow-sm">
+            Chapter 2 • Jejak Kenangan Kita
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-berry-blush mb-3">
+            Momen-Momen Lucu Bareng Pinkan 📸
+          </h2>
+          <p class="text-sm sm:text-base text-berry-blush/85 max-w-xl mx-auto bg-white/60 backdrop-blur-sm rounded-full px-4 py-1 inline-block">
+            Setiap foto punya cerita sendiri. Klik fotonya buat lihat lebih dekat ya!
+          </p>
+        </div>
+
+        <!-- Polaroid Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 px-2">
+          <!-- Photo 1 -->
+          <div class="polaroid-card group bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-sweet-macaron/60 -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-pointer relative" data-caption="Vibes paling manis yang selalu bikin kangen 💕">
+            <img src="elemen/bow.png" alt="" class="w-11 absolute -top-4 -right-3 z-10 pointer-events-none" />
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-rose-petal">
+              <img src="foto/WhatsApp%20Image%202026-12-01%20at%2013.29.26.jpeg" alt="Kenangan Pinkan 1" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="font-hand text-xl text-berry-blush text-center mt-3">
+              Vibes paling manis 💕
+            </p>
+          </div>
+
+          <!-- Photo 2 -->
+          <div class="polaroid-card group bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-sweet-macaron/60 rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-pointer relative" data-caption="Ketawa bareng terus tanpa mikirin beban dunia ✨">
+            <img src="elemen/butterfly.png" alt="" class="w-12 absolute -top-5 -left-3 z-10 pointer-events-none" />
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-rose-petal">
+              <img src="foto/WhatsApp%20Image%202026-12-01%20at%2013.29.27.jpeg" alt="Kenangan Pinkan 2" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="font-hand text-xl text-berry-blush text-center mt-3">
+              Bestie energy 100% ✨
+            </p>
+          </div>
+
+          <!-- Photo 3 -->
+          <div class="polaroid-card group bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-sweet-macaron/60 -rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-pointer relative" data-caption="Si adek kesayangan yang selalu tampil gemes 🎀">
+            <img src="elemen/pearl.png" alt="" class="w-11 absolute -bottom-3 -right-3 z-10 pointer-events-none" />
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-rose-petal">
+              <img src="foto/WhatsApp%20Image%202026-12-01%20at%2013.29.27%20(1).jpeg" alt="Kenangan Pinkan 3" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="font-hand text-xl text-berry-blush text-center mt-3">
+              Adek kesayangan 🎀
+            </p>
+          </div>
+
+          <!-- Photo 4 -->
+          <div class="polaroid-card group bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-sweet-macaron/60 rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-pointer relative" data-caption="Momen random tapi selalu jadi favorit 🌸">
+            <img src="elemen/love.png" alt="" class="w-11 absolute -top-4 -right-3 z-10 pointer-events-none" />
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-rose-petal">
+              <img src="foto/WhatsApp%20Image%202026-12-01%20at%2013.29.27%20(2).jpeg" alt="Kenangan Pinkan 4" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="font-hand text-xl text-berry-blush text-center mt-3">
+              Momen favorit 🌸
+            </p>
+          </div>
+
+          <!-- Photo 5 -->
+          <div class="polaroid-card group bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-sweet-macaron/60 -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-pointer relative" data-caption="Teman cerita segala hal dari yang serius sampai receh 🧸">
+            <img src="elemen/gummy-bear.png" alt="" class="w-11 absolute -top-4 -left-3 z-10 pointer-events-none" />
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-rose-petal">
+              <img src="foto/WhatsApp%20Image%202026-12-01%20at%2013.29.28.jpeg" alt="Kenangan Pinkan 5" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="font-hand text-xl text-berry-blush text-center mt-3">
+              Partner cerita receh 🧸
+            </p>
+          </div>
+
+          <!-- Photo 6 -->
+          <div class="polaroid-card group bg-white p-3.5 pb-6 rounded-xl shadow-xl border border-sweet-macaron/60 rotate-1 hover:rotate-0 hover:scale-105 transition-all duration-300 cursor-pointer relative" data-caption="Tetap bersinar dan bahagia terus ya Pinkan! 💖">
+            <img src="elemen/star.png" alt="" class="w-11 absolute -bottom-3 -right-3 z-10 pointer-events-none" />
+            <div class="aspect-[4/5] overflow-hidden rounded-lg bg-rose-petal">
+              <img src="foto/WhatsApp%20Image%202026-12-01%20at%2013.29.28%20(1).jpeg" alt="Kenangan Pinkan 6" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <p class="font-hand text-xl text-berry-blush text-center mt-3">
+              Always shining 💖
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: SURAT UCAPAN DARI NANDA -->
+    <section id="chapter-3" class="relative py-20 px-4 bg-pattern-stripes overflow-hidden border-t-4 border-dashed border-peony-kiss/30">
+      <img src="elemen/bucket-flower.png" alt="" class="w-28 sm:w-36 absolute top-6 left-2 sm:left-10 opacity-90 animate-float-slow pointer-events-none" />
+      <img src="elemen/teddybear.png" alt="" class="w-24 sm:w-36 absolute bottom-6 right-2 sm:right-10 opacity-95 animate-bounce-soft pointer-events-none" />
+      <img src="elemen/lily.png" alt="" class="w-20 sm:w-24 absolute top-16 right-4 sm:right-16 opacity-80 pointer-events-none hidden sm:block" />
+      <img src="elemen/rose.png" alt="" class="w-20 sm:w-24 absolute bottom-12 left-6 sm:left-16 opacity-80 pointer-events-none hidden sm:block" />
+
+      <div class="max-w-3xl mx-auto relative z-10">
+        <div class="text-center mb-10">
+          <span class="inline-block bg-white/90 border border-peony-kiss/40 text-berry-blush text-xs font-extrabold uppercase tracking-widest px-4 py-1 rounded-full mb-3 shadow-sm">
+            Chapter 3 • Catatan Hati
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-berry-blush">
+            Surat Kecil Dari Nanda 💌
+          </h2>
+        </div>
+
+        <div class="bg-white/92 backdrop-blur-md border-2 border-peony-kiss/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative">
+          <div class="flex items-center justify-between border-b border-sweet-macaron pb-4 mb-6">
+            <div class="flex items-center gap-3">
+              <img src="elemen/book.png" alt="" class="w-12 h-12 object-contain" />
+              <div>
+                <h3 class="font-serif font-bold text-lg sm:text-xl text-berry-blush">Untuk Si Adek & Sahabat</h3>
+                <p class="text-xs text-peony-kiss font-semibold">Dari: Nanda • Edisi Ulang Tahun Spesial</p>
+              </div>
+            </div>
+            <img src="elemen/cat-bring-flower.png" alt="" class="w-14 h-14 object-contain" />
+          </div>
+
+          <div class="space-y-4 text-berry-blush/90 text-sm sm:text-base leading-relaxed">
+            <p class="font-bold text-berry-blush text-base sm:text-lg">Hai Pinkan sayang, 🌸</p>
+            <p>
+              Selamat ulang tahun ya! Rasanya seru banget lihat kamu tumbuh jadi pribadi yang makin manis, kuat, dan selalu bawa energi positif buat orang-orang di sekitarmu.
+            </p>
+            <p>
+              Buat Nanda, kamu bukan cuma sekadar adek yang gemes dan pengen selalu dijagain, tapi juga sahabat paling asik buat diajak cerita apa aja — dari hal-hal receh sampai mimpi-mimpi besar ke depan.
+            </p>
+            <p>
+              Semoga di usia yang baru ini, semua langkahmu dimudahkan, dikelilingi hal-hal baik, sehat selalu, rezekinya lancar, dan senyum manis kamu nggak pernah luntur. Jangan pernah berubah jadi orang lain ya, karena Pinkan yang sekarang udah keren banget!
+            </p>
+            <p class="font-hand text-2xl text-peony-kiss pt-2">
+              With lots of love & pink hugs, dari Nanda 💕🎀
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: MINI-GAME MEMORY MATCH ("COCOKKAN STIKER PINKAN!") -->
+    <section id="chapter-4" class="relative py-20 px-4 bg-pattern-gingham overflow-hidden border-t-4 border-dashed border-peony-kiss/30">
+      <div class="max-w-3xl mx-auto relative z-10 text-center">
+        <span class="inline-block bg-white/90 border border-peony-kiss/40 text-berry-blush text-xs font-extrabold uppercase tracking-widest px-4 py-1 rounded-full mb-3 shadow-sm">
+          Chapter 4 • Mini-Game Puzzle
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-berry-blush mb-2">
+          Cocokkan Stiker Pinkan! 🃏✨
+        </h2>
+        <p class="text-sm sm:text-base text-berry-blush/85 max-w-lg mx-auto mb-6 bg-white/65 backdrop-blur-sm rounded-2xl px-4 py-2">
+          Buka dua kartu dan temukan <strong>6 pasang stiker kembar</strong> secepat mungkin buat buka gelar <em>Birthday Queen 👑</em>!
+        </p>
+
+        <!-- Game HUD -->
+        <div class="flex items-center justify-center gap-4 sm:gap-6 mb-6">
+          <div class="bg-white/90 border border-peony-kiss/50 rounded-2xl px-4 py-2 shadow-sm min-w-[90px]">
+            <span class="text-xs uppercase font-bold text-peony-kiss block">Pasangan</span>
+            <span id="memory-pairs" class="text-2xl font-extrabold text-berry-blush">0/6</span>
+          </div>
+          <div class="bg-white/90 border border-peony-kiss/50 rounded-2xl px-4 py-2 shadow-sm min-w-[90px]">
+            <span class="text-xs uppercase font-bold text-peony-kiss block">Langkah</span>
+            <span id="memory-moves" class="text-2xl font-extrabold text-berry-blush">0</span>
+          </div>
+          <button id="restart-memory-btn" class="bg-peony-kiss hover:bg-berry-blush text-white font-bold px-4 py-2.5 rounded-2xl shadow-md transition-all active:scale-95 cursor-pointer text-sm">
+            Acak Ulang 🔄
+          </button>
+        </div>
+
+        <!-- Memory Card Grid -->
+        <div id="memory-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 max-w-xl mx-auto bg-white/60 backdrop-blur-sm p-4 sm:p-6 rounded-3xl border-4 border-sweet-macaron shadow-xl">
+          <!-- Cards generated dynamically by script.js -->
+        </div>
+
+        <!-- Win Banner -->
+        <div id="memory-win-banner" class="hidden mt-6 max-w-md mx-auto bg-white/95 border-2 border-peony-kiss rounded-2xl p-4 shadow-lg animate-bounce-soft">
+          <p class="font-serif text-xl font-bold text-berry-blush">Yeay! Birthday Queen Pinkan! 👑💖</p>
+          <p id="memory-win-text" class="text-sm text-berry-blush/85 mt-1"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: TIUP LILIN (MIC + KLIK) & MAKE A WISH -->
+    <section id="chapter-5" class="relative py-20 px-4 bg-pattern-dots overflow-hidden border-t-4 border-dashed border-peony-kiss/30">
+      <img src="elemen/pink-sampanye.png" alt="" class="w-20 sm:w-28 absolute top-10 left-4 sm:left-14 opacity-85 animate-float pointer-events-none" />
+      <img src="elemen/orchid.png" alt="" class="w-20 sm:w-28 absolute bottom-10 right-4 sm:right-14 opacity-85 animate-float-slow pointer-events-none" />
+
+      <div class="max-w-3xl mx-auto relative z-10 text-center">
+        <span class="inline-block bg-white/90 border border-peony-kiss/40 text-berry-blush text-xs font-extrabold uppercase tracking-widest px-4 py-1 rounded-full mb-3 shadow-sm">
+          Chapter 5 • Momen Sakral
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-berry-blush mb-2">
+          Waktunya Tiup Lilin! 🎂🕯️
+        </h2>
+        <p class="text-sm sm:text-base text-berry-blush/85 max-w-lg mx-auto mb-8 bg-white/65 backdrop-blur-sm rounded-2xl px-4 py-2">
+          Pejamkan mata sebentar, buat permohonan terbaikmu, lalu <strong>tiup langsung lewat Mic 🎤</strong>, klik apinya satu-satu, atau tekan tombol tiup!
+        </p>
+
+        <!-- Interactive Birthday Cake -->
+        <div class="bg-white/90 backdrop-blur-md border-2 border-peony-kiss/50 rounded-3xl p-6 sm:p-10 shadow-2xl max-w-lg mx-auto mb-10">
+          <div id="cake-container" class="relative pt-14 pb-4 flex flex-col items-center">
+            <!-- 5 Interactive Candles -->
+            <div class="flex items-end justify-center gap-4 sm:gap-6 z-10 -mb-2">
+              <button class="candle-btn group flex flex-col items-center focus:outline-none cursor-pointer" data-lit="true" aria-label="Tiup Lilin 1">
+                <span class="flame"></span>
+                <span class="smoke hidden">💨</span>
+                <span class="w-3 h-10 bg-gradient-to-b from-sweet-macaron to-peony-kiss rounded-t-sm border border-berry-blush/30 block"></span>
+              </button>
+              <button class="candle-btn group flex flex-col items-center focus:outline-none cursor-pointer" data-lit="true" aria-label="Tiup Lilin 2">
+                <span class="flame"></span>
+                <span class="smoke hidden">💨</span>
+                <span class="w-3 h-12 bg-gradient-to-b from-rose-petal to-cotton-candy rounded-t-sm border border-berry-blush/30 block"></span>
+              </button>
+              <button class="candle-btn group flex flex-col items-center focus:outline-none cursor-pointer" data-lit="true" aria-label="Tiup Lilin 3">
+                <span class="flame"></span>
+                <span class="smoke hidden">💨</span>
+                <span class="w-3.5 h-14 bg-gradient-to-b from-peony-kiss to-berry-blush rounded-t-sm border border-berry-blush/30 block"></span>
+              </button>
+              <button class="candle-btn group flex flex-col items-center focus:outline-none cursor-pointer" data-lit="true" aria-label="Tiup Lilin 4">
+                <span class="flame"></span>
+                <span class="smoke hidden">💨</span>
+                <span class="w-3 h-12 bg-gradient-to-b from-rose-petal to-cotton-candy rounded-t-sm border border-berry-blush/30 block"></span>
+              </button>
+              <button class="candle-btn group flex flex-col items-center focus:outline-none cursor-pointer" data-lit="true" aria-label="Tiup Lilin 5">
+                <span class="flame"></span>
+                <span class="smoke hidden">💨</span>
+                <span class="w-3 h-10 bg-gradient-to-b from-sweet-macaron to-peony-kiss rounded-t-sm border border-berry-blush/30 block"></span>
+              </button>
+            </div>
+
+            <!-- Cute CSS Pink Tiered Cake -->
+            <div class="w-48 h-14 bg-rose-petal border-2 border-peony-kiss rounded-t-2xl relative shadow-inner flex items-center justify-around px-3">
+              <span class="w-3 h-3 rounded-full bg-berry-blush/70"></span>
+              <span class="w-3 h-3 rounded-full bg-peony-kiss"></span>
+              <span class="w-3 h-3 rounded-full bg-berry-blush/70"></span>
+              <span class="w-3 h-3 rounded-full bg-peony-kiss"></span>
+            </div>
+            <div class="w-64 h-16 bg-sweet-macaron border-2 border-peony-kiss rounded-t-xl rounded-b-lg relative shadow-md flex items-center justify-center">
+              <span class="font-hand text-xl font-bold text-berry-blush">Happy Bday Pinkan!</span>
+            </div>
+            <div class="w-72 h-3 bg-cotton-candy rounded-full shadow-md"></div>
+          </div>
+
+          <p id="candle-status" class="text-sm font-bold text-peony-kiss mt-4 mb-3">
+            5 lilin masih menyala ✨
+          </p>
+
+          <!-- Mic Blow Meter (Visible when Mic is active) -->
+          <div id="mic-meter-box" class="hidden max-w-xs mx-auto mb-4 bg-rose-petal/70 border border-peony-kiss/40 rounded-2xl p-3">
+            <div class="flex items-center justify-between text-xs font-bold text-berry-blush mb-1">
+              <span>🎤 Tiup ke arah mic...</span>
+              <span id="mic-level-label">Siap!</span>
+            </div>
+            <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-sweet-macaron">
+              <div id="mic-meter-bar" class="h-full bg-gradient-to-r from-peony-kiss to-berry-blush w-0 transition-all duration-75"></div>
+            </div>
+          </div>
+          <p id="mic-error-msg" class="hidden text-xs text-berry-blush/80 bg-rose-petal rounded-xl px-3 py-2 mb-3"></p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="mic-blow-btn" class="bg-peony-kiss hover:bg-berry-blush text-white font-bold px-5 py-2.5 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer">
+              Tiup Lewat Mic! 🎤
+            </button>
+            <button id="blow-all-btn" class="bg-berry-blush hover:bg-peony-kiss text-white font-bold px-5 py-2.5 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer">
+              Tiup Semua! 🌬️
+            </button>
+            <button id="relight-btn" class="hidden bg-white border-2 border-peony-kiss text-berry-blush hover:bg-rose-petal font-bold px-5 py-2.5 rounded-full shadow transition-all cursor-pointer">
+              Nyalakan Lagi 🕯️
+            </button>
+          </div>
+        </div>
+
+        <!-- Make a Wish Flip Cards -->
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-berry-blush mb-4">
+          Pilih Kartu Harapanmu 🎀
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+          <button class="wish-card bg-white/90 hover:bg-sweet-macaron/50 border-2 border-peony-kiss/40 rounded-2xl p-4 shadow-md transition-all cursor-pointer text-center" data-wish="Selalu sehat, ceria, dan dilindungi di mana pun berada! 💖">
+            <img src="elemen/pink-globe.png" alt="" class="w-12 h-12 mx-auto mb-2 object-contain" />
+            <span class="text-xs font-extrabold text-berry-blush block">Ketuk Kartu #1</span>
+          </button>
+          <button class="wish-card bg-white/90 hover:bg-sweet-macaron/50 border-2 border-peony-kiss/40 rounded-2xl p-4 shadow-md transition-all cursor-pointer text-center" data-wish="Semua impian dan cita-citamu tercapai satu per satu! 🌟">
+            <img src="elemen/moon.png" alt="" class="w-12 h-12 mx-auto mb-2 object-contain" />
+            <span class="text-xs font-extrabold text-berry-blush block">Ketuk Kartu #2</span>
+          </button>
+          <button class="wish-card bg-white/90 hover:bg-sweet-macaron/50 border-2 border-peony-kiss/40 rounded-2xl p-4 shadow-md transition-all cursor-pointer text-center" data-wish="Rezeki lancar terus biar bisa jajan & jalan-jalan bareng Nanda! 🥂">
+            <img src="elemen/pink-sampanye.png" alt="" class="w-12 h-12 mx-auto mb-2 object-contain" />
+            <span class="text-xs font-extrabold text-berry-blush block">Ketuk Kartu #3</span>
+          </button>
+          <button class="wish-card bg-white/90 hover:bg-sweet-macaron/50 border-2 border-peony-kiss/40 rounded-2xl p-4 shadow-md transition-all cursor-pointer text-center" data-wish="Tetap jadi adek & sahabat paling manis selamanya! 🐚">
+            <img src="elemen/shell.png" alt="" class="w-12 h-12 mx-auto mb-2 object-contain" />
+            <span class="text-xs font-extrabold text-berry-blush block">Ketuk Kartu #4</span>
+          </button>
+        </div>
+        <p id="wish-display" class="mt-5 min-h-[2rem] font-serif italic text-lg text-berry-blush font-semibold"></p>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- EPILOG (BAGIAN PALING AKHIR): GRAND POSTER FINALE         -->
+    <!-- ========================================================= -->
+    <section id="epilog" class="relative py-24 px-4 bg-pattern-stripes overflow-hidden text-center border-t-4 border-dashed border-peony-kiss/30">
+      <!-- Framing Flowers & Sparkles -->
+      <img src="elemen/1-sakura.png" alt="" class="w-32 sm:w-44 absolute top-0 left-0 opacity-85 pointer-events-none" />
+      <img src="elemen/kamboja-flower.png" alt="" class="w-24 sm:w-32 absolute top-10 right-2 sm:right-10 opacity-85 animate-float-slow pointer-events-none" />
+      <img src="elemen/orchid-2.png" alt="" class="w-24 sm:w-32 absolute bottom-16 left-2 sm:left-12 opacity-85 animate-float pointer-events-none" />
+      <img src="elemen/star.png" alt="" class="w-16 sm:w-20 absolute bottom-20 right-6 sm:right-16 opacity-90 animate-spin-slow pointer-events-none" />
+
+      <div class="max-w-3xl mx-auto relative z-10">
+        <span class="inline-block bg-berry-blush text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 shadow">
+          Epilog • Grand Poster Finale ✨
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-berry-blush mb-4">
+          Once Again, Happy Birthday Pinkan! 👑🎀
+        </h2>
+        <p class="text-sm sm:text-base text-berry-blush/90 max-w-lg mx-auto mb-8 bg-white/65 backdrop-blur-sm rounded-2xl px-4 py-2">
+          Ini dia poster spesial dari Nanda buat menutup perjalanan cerita hari ini. Semoga hari ulang tahunmu seindah dan secerah senyummu di sini!
+        </p>
+
+        <!-- Grand Poster Showcase -->
+        <div class="relative inline-block bg-white/80 backdrop-blur-md p-4 sm:p-6 rounded-[2rem] border-4 border-white shadow-2xl mb-10">
+          <img
+            src="foto/poster-birthday.png"
+            alt="Poster Ulang Tahun Pinkan"
+            class="w-full max-w-md sm:max-w-lg mx-auto rounded-2xl drop-shadow-xl hover:scale-[1.02] transition-transform duration-500"
+          />
+        </div>
+
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button id="replay-confetti-btn" class="bg-berry-blush hover:bg-peony-kiss text-white font-bold px-7 py-3 rounded-full shadow-lg transition-all active:scale-95 cursor-pointer">
+              Rayakan Lagi! 🎉
+            </button>
+            <a href="#chapter-1" class="bg-white/90 hover:bg-rose-petal border-2 border-peony-kiss text-berry-blush font-bold px-7 py-3 rounded-full shadow transition-all">
+              Kembali ke Atas ↑
+            </a>
+          </div>
+          <p id="confetti-hint" class="text-xs sm:text-sm text-berry-blush/90 font-semibold bg-white/70 backdrop-blur-sm border border-sweet-macaron rounded-full px-4 py-1 shadow-sm">
+            💡 Tips: Klik tombol <strong>"Rayakan Lagi!"</strong> berkali-kali biar confettinya makin banyak & meriah!
+          </p>
+        </div>
+
+        <!-- Footer Menu Bar: Sender (Nanda) + Creator (anagwer) -->
+        <footer class="mt-14 pt-6 border-t border-peony-kiss/30 max-w-lg mx-auto">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white/85 backdrop-blur-md border-2 border-sweet-macaron rounded-full px-4 py-2 shadow-md text-xs sm:text-sm font-bold text-berry-blush">
+            <span class="px-2.5 py-1 rounded-full bg-rose-petal">
+              💌 Dari: <strong class="text-peony-kiss">Nanda</strong> untuk Pinkan
+            </span>
+            <span class="text-sweet-macaron hidden sm:inline">•</span>
+            <button type="button" class="open-credits-trigger px-2.5 py-1 rounded-full bg-berry-blush text-white hover:bg-peony-kiss transition cursor-pointer">
+              🩷 made by anagwer
+            </button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Credits Modal (Nanda & anagwer) -->
+  <div id="credits-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-berry-blush/60 backdrop-blur-sm p-4">
+    <div class="relative bg-white p-6 sm:p-7 rounded-3xl max-w-sm w-full shadow-2xl border-4 border-sweet-macaron text-center">
+      <button id="close-credits" class="absolute -top-3.5 -right-3.5 w-9 h-9 bg-berry-blush hover:bg-peony-kiss text-white font-bold rounded-full shadow-lg flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <img src="elemen/cat-love.png" alt="Kucing Cinta" class="w-20 mx-auto mb-2 animate-bounce-soft" />
+      <h3 class="font-serif text-2xl font-bold text-berry-blush mb-2">Tentang Kartu Ini 🎀</h3>
+      <p class="text-sm text-berry-blush/90 mb-3">
+        Kado ulang tahun spesial yang dipesan dan dikirim oleh <strong class="text-peony-kiss">Nanda</strong> untuk adek sekaligus sahabat tersayang, <strong>Pinkan</strong>! 💕
+      </p>
+      <div class="bg-rose-petal/70 border border-sweet-macaron rounded-2xl px-4 py-2.5 text-xs font-bold text-berry-blush">
+        ✨ Website crafted &amp; made by <span class="text-peony-kiss font-extrabold">anagwer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Polaroid Photos -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-berry-blush/70 backdrop-blur-md p-4">
+    <div class="relative bg-white p-4 sm:p-5 rounded-2xl max-w-lg w-full shadow-2xl border-4 border-sweet-macaron text-center">
+      <button id="close-lightbox" class="absolute -top-4 -right-4 w-10 h-10 bg-berry-blush hover:bg-peony-kiss text-white font-bold rounded-full shadow-lg flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Foto Kenangan" class="w-full max-h-[70vh] object-contain rounded-xl bg-rose-petal" />
+      <p id="lightbox-caption" class="font-hand text-2xl text-berry-blush mt-3"></p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+/* =========================================================
+   BACKGROUND PATTERNS (PINK COQUETTE SCRAPBOOK PALETTE)
+   ========================================================= */
+
+/* Gingham / Kotak-Kotak Pink (serasi dengan patch HAPPY BIRTHDAY) */
+.bg-pattern-gingham {
+  background-color: #FADDE6;
+  background-image:
+    linear-gradient(90deg, rgba(245, 180, 198, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(245, 180, 198, 0.35) 50%, transparent 50%);
+  background-size: 36px 36px;
+}
+
+/* Polka Dots Lembut */
+.bg-pattern-dots {
+  background-color: #FADDE6;
+  background-image:
+    radial-gradient(rgba(224, 134, 157, 0.32) 3px, transparent 3px),
+    radial-gradient(rgba(220, 166, 178, 0.32) 3px, #FADDE6 3px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* Garis Diagonal Pastel */
+.bg-pattern-stripes {
+  background-color: #FADDE6;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 180, 198, 0.3),
+    rgba(245, 180, 198, 0.3) 14px,
+    rgba(250, 221, 230, 0.7) 14px,
+    rgba(250, 221, 230, 0.7) 28px
+  );
+}
+
+/* =========================================================
+   CUSTOM ANIMATIONS
+   ========================================================= */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(-3deg);
+  }
+}
+
+@keyframes bounceSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float {
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounceSoft 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 16s linear infinite;
+}
+
+/* =========================================================
+   3D MEMORY MATCH CARDS
+   ========================================================= */
+
+.memory-card {
+  perspective: 900px;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.memory-card.flipped .memory-card-inner,
+.memory-card.matched .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-front,
+.memory-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(182, 90, 122, 0.16);
+}
+
+.memory-card-front {
+  background: linear-gradient(135deg, #F5B4C6, #E0869D);
+  border: 2px solid #FFFFFF;
+}
+
+.memory-card-back {
+  background: #FFFFFF;
+  border: 2px solid #E0869D;
+  transform: rotateY(180deg);
+  padding: 0.6rem;
+}
+
+.memory-card.matched .memory-card-back {
+  background: #FADDE6;
+  border-color: #B65A7A;
+}
+
+/* =========================================================
+   CANDLE FLAME & SMOKE ANIMATIONS
+   ========================================================= */
+
+.flame {
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(circle at 50% 75%, #fff7b2 0%, #ffb347 50%, #ff5e7e 100%);
+  border-radius: 50% 50% 35% 35% / 65% 65% 35% 35%;
+  box-shadow: 0 0 14px 4px rgba(255, 180, 90, 0.75);
+  margin-bottom: 3px;
+  display: block;
+  transform-origin: bottom center;
+  animation: flicker 0.25s infinite alternate ease-in-out;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.candle-btn:hover .flame {
+  transform: scale(1.18);
+}
+
+.candle-btn[data-lit="false"] .flame {
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) skewX(-2deg);
+  }
+  100% {
+    transform: scale(1.06, 0.94) skewX(3deg);
+  }
+}
+
+.smoke {
+  font-size: 16px;
+  line-height: 1;
+  margin-bottom: 2px;
+  animation: smokeRise 0.9s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0.95;
+    transform: translateY(0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1.4);
+  }
+}
